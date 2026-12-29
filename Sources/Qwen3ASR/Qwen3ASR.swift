@@ -26,7 +26,7 @@ public class Qwen3ASRModel {
     public var textDecoder: QuantizedTextModel?
 
     /// Tokenizer for decoding output tokens
-    private var tokenizer: Qwen3Tokenizer?
+    public private(set) var tokenizer: Qwen3Tokenizer?
 
     /// Text decoder config
     public let textConfig: TextDecoderConfig
@@ -37,6 +37,14 @@ public class Qwen3ASRModel {
     /// Arabic or Korean script for English or Mandarin speech). Parity runs
     /// against mlx-audio turn it on.
     public var usesAutoLanguagePrompt = false
+
+    /// Optional draft model for speculative decoding, loaded from the `echodraft` folder beside the weights.
+    public internal(set) var draft: EchoDraft?
+    /// Set to false to decode without the draft model while keeping it loaded.
+    public var usesDraft = true
+    public internal(set) var lastDecodeStats = ASRDecodeStats()
+    /// While true no token ends decoding, so a warm-up runs its full length whatever it hears.
+    var isWarmingUp = false
 
     /// Whether the model weights are loaded and ready for inference.
     var _isLoaded = true
@@ -174,43 +182,8 @@ public class Qwen3ASRModel {
 
         inputEmbeds = concatenated([beforeAudio, audioEmbedsTyped, afterAudio], axis: 1)
 
-        // Initialize KV cache
-        var cache: [(MLXArray, MLXArray)]? = nil
-
-        // Generate tokens
-        var generatedTokens: [Int32] = []
-
-        // First pass: process the full input embeddings
-        var (hiddenStates, newCache) = textDecoder(inputsEmbeds: inputEmbeds, cache: cache)
-        cache = newCache
-
-        // Get logits from the last position using embedding as LM head (tied weights)
-        let seqLen = hiddenStates.dim(1)
-        let lastHidden = hiddenStates[0..., (seqLen-1)..<seqLen, 0...]
-        var logits = textDecoder.embedTokens.asLinear(lastHidden)
-        var nextToken = argMax(logits, axis: -1).squeezed().item(Int32.self)
-        generatedTokens.append(nextToken)
-
-        // Continue generating
-        for _ in 1..<maxTokens {
-            // Check for EOS
-            if nextToken == Int32(Qwen3ASRTokens.eosTokenId) {
-                break
-            }
-
-            // Get embedding for the new token
-            let tokenEmbeds = textDecoder.embedTokens(MLXArray([nextToken]).expandedDimensions(axis: 0))
-
-            // Forward pass with cache
-            (hiddenStates, newCache) = textDecoder(inputsEmbeds: tokenEmbeds, cache: cache)
-            cache = newCache
-
-            // Get next token
-            let lastHiddenNext = hiddenStates[0..., (-1)..., .ellipsis]
-            logits = textDecoder.embedTokens.asLinear(lastHiddenNext)
-            nextToken = argMax(logits, axis: -1).squeezed().item(Int32.self)
-            generatedTokens.append(nextToken)
-        }
+        let generatedTokens = decodeGreedily(
+            inputEmbeds: inputEmbeds, audioRange: audioStartIndex..<audioEndIndex, maxTokens: maxTokens)
 
         // Decode tokens to text
         if let tokenizer = tokenizer {
@@ -388,6 +361,7 @@ public extension Qwen3ASRModel {
         if let textDecoder = model.textDecoder {
             try WeightLoader.loadTextDecoderWeights(into: textDecoder, from: cacheDir)
         }
+        model.loadDraftIfPresent(modelDirectory: cacheDir)
 
         progressHandler?(1.0, "Ready")
 

@@ -7,6 +7,9 @@ extension Qwen3ASRModel: ModelMemoryManageable {
         guard _isLoaded else { return }
         audioEncoder.clearParameters()
         textDecoder?.clearParameters()
+        draft?.clearParameters()
+        draft?.releaseTables()
+        draft = nil
         _isLoaded = false
     }
 
@@ -14,5 +17,6 @@ extension Qwen3ASRModel: ModelMemoryManageable {
         guard _isLoaded else { return 0 }
         return audioEncoder.parameterMemoryBytes()
             + (textDecoder?.parameterMemoryBytes() ?? 0)
+            + (draft.map { $0.parameterMemoryBytes() + $0.extraBytes } ?? 0)
     }
 }

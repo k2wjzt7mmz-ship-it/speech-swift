@@ -220,7 +220,7 @@ public class QuantizedTextModel: Module {
         cache: [(MLXArray, MLXArray)]? = nil
     ) -> (MLXArray, [(MLXArray, MLXArray)]) {
         // Get embeddings
-        var hiddenStates: MLXArray
+        let hiddenStates: MLXArray
         if let embeds = inputsEmbeds {
             hiddenStates = embeds
         } else if let ids = inputIds {
@@ -229,6 +229,19 @@ public class QuantizedTextModel: Module {
             fatalError("Either inputIds or inputsEmbeds must be provided")
         }
 
+        let (output, newCache, _) = forward(hiddenStates, attentionMask: attentionMask, cache: cache, keeping: [])
+        return (output, newCache)
+    }
+
+    /// Forward pass that also returns the outputs of the 1-based layers in `keeping`, before the final norm.
+    func forward(
+        _ inputsEmbeds: MLXArray,
+        attentionMask: MLXArray? = nil,
+        cache: [(MLXArray, MLXArray)]?,
+        keeping: Set<Int>
+    ) -> (MLXArray, [(MLXArray, MLXArray)], [Int: MLXArray]) {
+        var hiddenStates = inputsEmbeds
+        var kept: [Int: MLXArray] = [:]
         let seqLen = hiddenStates.dim(1)
 
         // Determine attention mask
@@ -256,11 +269,12 @@ public class QuantizedTextModel: Module {
             let (output, updatedCache) = layer(hiddenStates, attentionMask: mask, cache: layerCache)
             hiddenStates = output
             newCache.append(updatedCache)
+            if keeping.contains(i + 1) { kept[i + 1] = output }
         }
 
         // Final norm
         hiddenStates = norm(hiddenStates)
 
-        return (hiddenStates, newCache)
+        return (hiddenStates, newCache, kept)
     }
 }
