@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "requirement.asr_transcription": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/E2EMixedPrecisionParityTests.swift": {
+          "content_hash": "67db0055833dda47e05425ed185e6b024aadc5922f8288fb66dec1d2cc258264"
+        },
+        "Tests/Qwen3ASRTests/Qwen3ASRTests.swift": {
+          "content_hash": "2e4c0cfdf103171afa29d0454e453251f3de24b4a6fddb9dd499e7ecde532469"
+        }
+      }
+    },
+    "requirement.audio_cli": {
+      "verifier_files": {
+        "Tests/AudioCLITests/AudioCLITests.swift": {
+          "content_hash": "724f48975c4e9ca9d2f763ee69e3e2da5d3e58d8b0bd38415917ab8f227d9d75"
+        },
+        "Tests/AudioCLITests/ErrorHandlingTests.swift": {
+          "content_hash": "83e0d90339378b41e37595b2aa467056ffc34492e1ad2b18812537e88e56fc38"
+        }
+      }
+    },
+    "requirement.audio_io_models": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/IncompleteDownloadMarkerTests.swift": {
+          "content_hash": "251c726ca3c04ae929bd71ba0bbb7ed4c34170387380f4e70d12e0faa0d25f42"
+        },
+        "Tests/AudioCommonTests/StreamingAudioPlayerTests.swift": {
+          "content_hash": "524cbcea53c8985313a3b653b0dd44a2472828a44151663dddad9391ab035885"
+        },
+        "Tests/AudioCommonTests/WAVWriterTests.swift": {
+          "content_hash": "a648d0a66ed4790c95c2a9d4b9b35f5611e8d9e65abd567133e1afcfac2989d5"
+        }
+      }
+    },
+    "requirement.chat_generation": {
+      "verifier_files": {
+        "Tests/Qwen3ChatTests/Qwen35MLXChatE2ETests.swift": {
+          "content_hash": "c842cf865a55688348c22424e48fb30fe70bc586a089e53e0c3f7f0a541149ca"
+        },
+        "Tests/Qwen3ChatTests/Qwen3ChatTests.swift": {
+          "content_hash": "8949d087a2ea12a236d0b9ea0697d2bfcffe6d8370f4725dfeec0fc888c5cbb4"
+        }
+      }
+    },
+    "requirement.echo_draft_decoding": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/EchoDraftTests.swift": {
+          "content_hash": "20c8f8c31634bf9885d0c4d41a36db681f9c53903ea13b746cff3927d50ddb52"
+        }
+      }
+    },
+    "requirement.forced_asr_prompt": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/E2EMixedPrecisionParityTests.swift": {
+          "content_hash": "67db0055833dda47e05425ed185e6b024aadc5922f8288fb66dec1d2cc258264"
+        }
+      }
+    },
+    "requirement.mixed_precision_checkpoints": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/E2EQuantizationValidationTests.swift": {
+          "content_hash": "27bae2bbe74e0b029253bfaf08d6925f2bd7e810eb59f605a138a4a40f160536"
+        },
+        "Tests/Qwen3ASRTests/MixedPrecisionConfigTests.swift": {
+          "content_hash": "750e0d0bf240068466689a2172b893ef1a595e25b38b862b17c8f2d3ee24b1c0"
+        }
+      }
+    },
+    "requirement.model_conversion_tooling": {
+      "verifier_files": {
+        "Tests/Qwen3ChatTests/Qwen35CoreMLConversionTests.swift": {
+          "content_hash": "97ec4d11980d95d22451f92a4799cc5ec62abf1e071c306273673c7475cc3f77"
+        }
+      }
+    },
+    "requirement.offline_cached_load": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/IncompleteDownloadMarkerTests.swift": {
+          "content_hash": "251c726ca3c04ae929bd71ba0bbb7ed4c34170387380f4e70d12e0faa0d25f42"
+        }
+      }
+    },
+    "requirement.parakeet_transcription": {
+      "verifier_files": {
+        "Tests/ParakeetASRTests/ParakeetASRTests.swift": {
+          "content_hash": "00d6406bebc41a6119fd7218e086e82acb241d9b52cd3a4fd82091eb110ae09d"
+        }
+      }
+    },
+    "requirement.realtime_audio_server": {
+      "verifier_files": {
+        "Tests/AudioServerTests/RealtimeAPITests.swift": {
+          "content_hash": "ccec4abe681606541c95df945294d2a85b1aa0a080a2cf2f8983d2ea6d550f78"
+        },
+        "Tests/AudioServerTests/WebSocketTests.swift": {
+          "content_hash": "2f6dc4a2c427d984a013486bc9fcffb8c698d26a3e64bf6c0e7775090f992802"
+        }
+      }
+    },
+    "requirement.speech_enhancement": {
+      "verifier_files": {
+        "Tests/SpeechEnhancementTests/SpeechEnhancementTests.swift": {
+          "content_hash": "b698b68eaf2cbf391105b0e3e4a8e1c6e7f25cf7f1c75fe2249503fd1b8c8769"
+        }
+      }
+    },
+    "requirement.speech_to_speech_personaplex": {
+      "verifier_files": {
+        "Tests/PersonaPlexTests/PersonaPlexTests.swift": {
+          "content_hash": "2a1f2918ea1a0571ab0e2de653e0bdc17bcfe0501639654140ee19c946f7c1e3"
+        }
+      }
+    },
+    "requirement.speech_vad_diarization": {
+      "verifier_files": {
+        "Tests/SpeechVADTests/DERScoringTests.swift": {
+          "content_hash": "f7f1b6a86d70f9b2915a250bc18713cff3617a808e2bfa72c213b60a0e319980"
+        },
+        "Tests/SpeechVADTests/SileroVADTests.swift": {
+          "content_hash": "83fa090fefbae5439825a24ed4fb4ee118e4be22c5753396a17811cf486bf9f7"
+        },
+        "Tests/SpeechVADTests/SortformerTests.swift": {
+          "content_hash": "d1105d79e1468380874f6c5e5e244daa60d44a045b236392a010ddb2136ab72a"
+        },
+        "Tests/SpeechVADTests/WeSpeakerTests.swift": {
+          "content_hash": "9b1922f4dba2b5d6e7b940aa3e209d088affed6a27f0cdf504a75b6d44c480df"
+        }
+      }
+    },
+    "requirement.streaming_asr": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/StreamingASRTests.swift": {
+          "content_hash": "a18f2311394172a8ad7279e1ec16a52e4aff72cd27c417117f05ffc47a0d481b"
+        }
+      }
+    },
+    "requirement.tts_synthesis": {
+      "verifier_files": {
+        "Tests/CosyVoiceTTSTests/CosyVoiceTTSTests.swift": {
+          "content_hash": "f5e2f439c829614cd01976d548475ceddda7f08e5e82b8b662ea6484bbb5b2b1"
+        },
+        "Tests/KokoroTTSTests/KokoroTTSTests.swift": {
+          "content_hash": "e91e95fb3e1a5e915ec8bef3af6e12ede5cc435ca1b0270599348fc70d1dc781"
+        },
+        "Tests/Qwen3TTSTests/Qwen3TTSTests.swift": {
+          "content_hash": "ea925755c23fa6afb6ed2e7b574d82b11e0c650826b7eb0c5bff64f628d3a779"
+        }
+      }
+    },
+    "invariant.context_system_prompt": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/Qwen3ASRTests.swift": {
+          "content_hash": "2e4c0cfdf103171afa29d0454e453251f3de24b4a6fddb9dd499e7ecde532469"
+        }
+      }
+    },
+    "invariant.download_cache_authority": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/IncompleteDownloadMarkerTests.swift": {
+          "content_hash": "251c726ca3c04ae929bd71ba0bbb7ed4c34170387380f4e70d12e0faa0d25f42"
+        }
+      }
+    },
+    "invariant.echo_draft_validation": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/EchoDraftTests.swift": {
+          "content_hash": "20c8f8c31634bf9885d0c4d41a36db681f9c53903ea13b746cff3927d50ddb52"
+        }
+      }
+    },
+    "invariant.forced_prompt_default": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/Qwen3ASRTests.swift": {
+          "content_hash": "2e4c0cfdf103171afa29d0454e453251f3de24b4a6fddb9dd499e7ecde532469"
+        }
+      }
+    },
+    "invariant.mixed_precision_validation": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/E2EQuantizationValidationTests.swift": {
+          "content_hash": "27bae2bbe74e0b029253bfaf08d6925f2bd7e810eb59f605a138a4a40f160536"
+        },
+        "Tests/Qwen3ASRTests/MixedPrecisionConfigTests.swift": {
+          "content_hash": "750e0d0bf240068466689a2172b893ef1a595e25b38b862b17c8f2d3ee24b1c0"
+        }
+      }
+    },
+    "invariant.streaming_segment_order": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/StreamingASRTests.swift": {
+          "content_hash": "a18f2311394172a8ad7279e1ec16a52e4aff72cd27c417117f05ffc47a0d481b"
+        }
+      }
+    },
+    "invariant.vad_chunk_contract": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/StreamingASRTests.swift": {
+          "content_hash": "a18f2311394172a8ad7279e1ec16a52e4aff72cd27c417117f05ffc47a0d481b"
+        },
+        "Tests/SpeechVADTests/SileroVADTests.swift": {
+          "content_hash": "83fa090fefbae5439825a24ed4fb4ee118e4be22c5753396a17811cf486bf9f7"
+        }
+      }
+    },
+    "operation.audio_cli::run_command": {
+      "verifier_files": {
+        "Tests/AudioCLITests/AudioCLITests.swift": {
+          "content_hash": "724f48975c4e9ca9d2f763ee69e3e2da5d3e58d8b0bd38415917ab8f227d9d75"
+        },
+        "Tests/AudioCLITests/ErrorHandlingTests.swift": {
+          "content_hash": "83e0d90339378b41e37595b2aa467056ffc34492e1ad2b18812537e88e56fc38"
+        }
+      }
+    },
+    "operation.audio_common::load_hf_model": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/IncompleteDownloadMarkerTests.swift": {
+          "content_hash": "251c726ca3c04ae929bd71ba0bbb7ed4c34170387380f4e70d12e0faa0d25f42"
+        },
+        "Tests/AudioCommonTests/ModelLoaderTests.swift": {
+          "content_hash": "a2e3036c6d6ed1807932d00fcdaf76faa134094fc4799ad9d267babe56218545"
+        }
+      }
+    },
+    "operation.audio_common::play_streaming_audio": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/E2EStreamingPlaybackTests.swift": {
+          "content_hash": "d0b733d1447de48053c0ab3ff46f70f9390c66da66fcafc74cb3fb92cb1bcbd6"
+        },
+        "Tests/AudioCommonTests/StreamingAudioPlayerTests.swift": {
+          "content_hash": "524cbcea53c8985313a3b653b0dd44a2472828a44151663dddad9391ab035885"
+        }
+      }
+    },
+    "operation.audio_server::serve_realtime": {
+      "verifier_files": {
+        "Tests/AudioServerTests/RealtimeAPITests.swift": {
+          "content_hash": "ccec4abe681606541c95df945294d2a85b1aa0a080a2cf2f8983d2ea6d550f78"
+        },
+        "Tests/AudioServerTests/WebSocketTests.swift": {
+          "content_hash": "2f6dc4a2c427d984a013486bc9fcffb8c698d26a3e64bf6c0e7775090f992802"
+        }
+      }
+    },
+    "operation.cosyvoice_tts::synthesize_dialogue": {
+      "verifier_files": {
+        "Tests/CosyVoiceTTSTests/DialogueParserTests.swift": {
+          "content_hash": "df55ffa5fd03589cec43cb90ee1e7b791e1bc1cd8877650613b706adb9550864"
+        },
+        "Tests/CosyVoiceTTSTests/DialogueSynthesizerTests.swift": {
+          "content_hash": "248b74db7a2463702689cbc8f144146e0be96fc5e52c73f83fed686f3320c135"
+        }
+      }
+    },
+    "operation.echo_draft::propose_draft_tokens": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/EchoDraftTests.swift": {
+          "content_hash": "20c8f8c31634bf9885d0c4d41a36db681f9c53903ea13b746cff3927d50ddb52"
+        }
+      }
+    },
+    "operation.kokoro_tts::synthesize_phonemes": {
+      "verifier_files": {
+        "Tests/KokoroTTSTests/KokoroTTSTests.swift": {
+          "content_hash": "e91e95fb3e1a5e915ec8bef3af6e12ede5cc435ca1b0270599348fc70d1dc781"
+        }
+      }
+    },
+    "operation.parakeet_asr::transcribe": {
+      "verifier_files": {
+        "Tests/ParakeetASRTests/ParakeetASRTests.swift": {
+          "content_hash": "00d6406bebc41a6119fd7218e086e82acb241d9b52cd3a4fd82091eb110ae09d"
+        }
+      }
+    },
+    "operation.personaplex::stream_conversation": {
+      "verifier_files": {
+        "Tests/PersonaPlexTests/PersonaPlexTests.swift": {
+          "content_hash": "2a1f2918ea1a0571ab0e2de653e0bdc17bcfe0501639654140ee19c946f7c1e3"
+        }
+      }
+    },
+    "operation.qwen3_asr::load_model": {
+      "verifier_files": {
+        "Tests/AudioCommonTests/IncompleteDownloadMarkerTests.swift": {
+          "content_hash": "251c726ca3c04ae929bd71ba0bbb7ed4c34170387380f4e70d12e0faa0d25f42"
+        },
+        "Tests/Qwen3ASRTests/E2EQuantizationValidationTests.swift": {
+          "content_hash": "27bae2bbe74e0b029253bfaf08d6925f2bd7e810eb59f605a138a4a40f160536"
+        },
+        "Tests/Qwen3ASRTests/MixedPrecisionConfigTests.swift": {
+          "content_hash": "750e0d0bf240068466689a2172b893ef1a595e25b38b862b17c8f2d3ee24b1c0"
+        }
+      }
+    },
+    "operation.qwen3_asr::transcribe": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/Qwen3ASRTests.swift": {
+          "content_hash": "2e4c0cfdf103171afa29d0454e453251f3de24b4a6fddb9dd499e7ecde532469"
+        }
+      }
+    },
+    "operation.qwen3_asr::transcribe_stream": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/StreamingASRTests.swift": {
+          "content_hash": "a18f2311394172a8ad7279e1ec16a52e4aff72cd27c417117f05ffc47a0d481b"
+        }
+      }
+    },
+    "operation.qwen3_chat::generate_text": {
+      "verifier_files": {
+        "Tests/Qwen3ChatTests/Qwen3ChatTests.swift": {
+          "content_hash": "8949d087a2ea12a236d0b9ea0697d2bfcffe6d8370f4725dfeec0fc888c5cbb4"
+        }
+      }
+    },
+    "operation.qwen3_tts::synthesize": {
+      "verifier_files": {
+        "Tests/Qwen3TTSTests/EOSCapTests.swift": {
+          "content_hash": "fc2e46f6f2698895f7547f7467a0e96e584d985fab6de1f6382515de989207ce"
+        },
+        "Tests/Qwen3TTSTests/Qwen3TTSTests.swift": {
+          "content_hash": "ea925755c23fa6afb6ed2e7b574d82b11e0c650826b7eb0c5bff64f628d3a779"
+        }
+      }
+    },
+    "operation.speech_enhancement::enhance_audio": {
+      "verifier_files": {
+        "Tests/SpeechEnhancementTests/SpeechEnhancementTests.swift": {
+          "content_hash": "b698b68eaf2cbf391105b0e3e4a8e1c6e7f25cf7f1c75fe2249503fd1b8c8769"
+        }
+      }
+    },
+    "operation.speech_vad::diarize_audio": {
+      "verifier_files": {
+        "Tests/SpeechVADTests/DiarizationHelpersTests.swift": {
+          "content_hash": "a84444abe0fbb67edccd4fb5f9a34913c611d70d75d1cb1f289ba3dd835b7c42"
+        },
+        "Tests/SpeechVADTests/SortformerTests.swift": {
+          "content_hash": "d1105d79e1468380874f6c5e5e244daa60d44a045b236392a010ddb2136ab72a"
+        },
+        "Tests/SpeechVADTests/WeSpeakerTests.swift": {
+          "content_hash": "9b1922f4dba2b5d6e7b940aa3e209d088affed6a27f0cdf504a75b6d44c480df"
+        }
+      }
+    },
+    "operation.speech_vad::process_stream": {
+      "verifier_files": {
+        "Tests/SpeechVADTests/SileroVADTests.swift": {
+          "content_hash": "83fa090fefbae5439825a24ed4fb4ee118e4be22c5753396a17811cf486bf9f7"
+        },
+        "Tests/SpeechVADTests/SpeechVADTests.swift": {
+          "content_hash": "878a9e2c97a4744abca6a59e949cbcd2a1d2c85ec860c36358b3096dfb1a742b"
+        }
+      }
+    },
+    "flow.batch_transcription_flow": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/Qwen3ASRTests.swift": {
+          "content_hash": "2e4c0cfdf103171afa29d0454e453251f3de24b4a6fddb9dd499e7ecde532469"
+        }
+      }
+    },
+    "flow.streaming_transcription_flow": {
+      "verifier_files": {
+        "Tests/Qwen3ASRTests/StreamingASRTests.swift": {
+          "content_hash": "a18f2311394172a8ad7279e1ec16a52e4aff72cd27c417117f05ffc47a0d481b"
+        }
+      }
+    }
+  }
+}

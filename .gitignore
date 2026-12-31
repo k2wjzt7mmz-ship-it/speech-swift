@@ -49,3 +49,5 @@ Frameworks/
 benchmarks/
 !docs/benchmarks/
 .claude/worktrees/
+/.agents/
+.claude/skills/ael-*/
